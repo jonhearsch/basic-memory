@@ -1,6 +1,6 @@
 """Build context tool for Basic Memory MCP server."""
 
-from typing import Optional
+from typing import Optional, Union
 
 from loguru import logger
 from fastmcp import Context
@@ -15,8 +15,6 @@ from basic_memory.schemas.memory import (
     MemoryUrl,
     memory_url_path,
 )
-
-type StringOrInt = str | int
 
 
 @mcp.tool(
@@ -39,7 +37,7 @@ type StringOrInt = str | int
 async def build_context(
     url: MemoryUrl,
     project: Optional[str] = None,
-    depth: Optional[StringOrInt] = 1,
+    depth: Union[str, int, None] = 1,
     timeframe: Optional[TimeFrame] = "7d",
     page: int = 1,
     page_size: int = 10,
