@@ -16,9 +16,6 @@ from basic_memory.utils import parse_tags, validate_project_path
 # Define TagType as a Union that can accept either a string or a list of strings or None
 TagType = Union[List[str], str, None]
 
-# Define TagType as a Union that can accept either a string or a list of strings or None
-TagType = Union[List[str], str, None]
-
 
 @mcp.tool(
     description="Create or update a markdown note. Returns a markdown formatted summary of the semantic content.",
@@ -28,7 +25,7 @@ async def write_note(
     content: str,
     folder: str,
     project: Optional[str] = None,
-    tags=None,
+    tags: TagType = None,
     entity_type: str = "note",
     context: Context | None = None,
 ) -> str:
